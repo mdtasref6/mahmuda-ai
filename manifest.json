@@ -1,0 +1,21 @@
+
+{
+  "name": "MAHMUDA",
+  "short_name": "MAHMUDA",
+  "description": "Your Personal AI Assistant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10101c",
+  "theme_color": "#10101c",
+  "orientation": "portrait",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
