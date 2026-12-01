@@ -1,405 +1,423 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10101c">
-<meta name="description" content="MAHMUDA - Your Personal AI Assistant">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11111b">
+  <title>MAHMUDA - Personal AI Assistant</title>
+  <link rel="manifest" href="manifest.json">
 
-<title>MAHMUDA AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+    body {
+      background: #11111b;
+      color: white;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    .app {
+      max-width: 700px;
+      margin: auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
 
-body {
-  background: #10101c;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+    header {
+      text-align: center;
+      padding: 22px;
+      border-bottom: 1px solid #29293b;
+    }
 
-header {
-  height: 65px;
-  padding: 10px 18px;
-  background: #191927;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  border-bottom: 1px solid #303044;
-}
+    .logo {
+      width: 65px;
+      height: 65px;
+      border-radius: 20px;
+      background: #8b5cf6;
+      display: grid;
+      place-items: center;
+      margin: auto auto 12px;
+      font-size: 30px;
+      font-weight: bold;
+    }
 
-.logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#bd91ff,#6545d9);
-  display: grid;
-  place-items: center;
-  font-size: 23px;
-  font-weight: bold;
-}
+    header h1 {
+      letter-spacing: 2px;
+    }
 
-.header-text h2 {
-  font-size: 18px;
-}
+    header p {
+      color: #aaaabb;
+      margin-top: 7px;
+      font-size: 13px;
+    }
 
-.header-text p {
-  font-size: 11px;
-  color: #aaa;
-  margin-top: 3px;
-}
+    .welcome {
+      text-align: center;
+      padding: 30px 10px 20px;
+    }
 
-.status {
-  margin-left: auto;
-  color: #4ade80;
-  font-size: 12px;
-}
+    .welcome p {
+      color: #aaaabb;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
 
-main {
-  flex: 1;
-  overflow-y: auto;
-  padding: 20px 14px;
-}
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
 
-.welcome {
-  text-align: center;
-  margin: 65px auto 30px;
-  max-width: 400px;
-}
+    .suggestions button {
+      background: #242438;
+      border: 1px solid #35354e;
+      color: white;
+      padding: 10px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
 
-.welcome .big-logo {
-  width: 90px;
-  height: 90px;
-  border-radius: 28px;
-  margin: auto auto 20px;
-  background: linear-gradient(135deg,#bd91ff,#6545d9);
-  display: grid;
-  place-items: center;
-  font-size: 48px;
-  box-shadow: 0 0 35px #8955ff55;
-}
+    #chatBox {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 10px 0 20px;
+    }
 
-.welcome h1 {
-  font-size: 27px;
-  margin-bottom: 10px;
-}
+    .message {
+      max-width: 85%;
+      padding: 13px 15px;
+      border-radius: 15px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
 
-.welcome p {
-  color: #a5a5b5;
-  font-size: 14px;
-  line-height: 1.7;
-}
+    .user {
+      align-self: flex-end;
+      background: #7048d8;
+    }
 
-.messages {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  padding-bottom: 15px;
-}
+    .bot {
+      align-self: flex-start;
+      background: #242438;
+      border: 1px solid #35354e;
+    }
 
-.message {
-  max-width: 85%;
-  padding: 13px 16px;
-  border-radius: 17px;
-  font-size: 15px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
+    .input-area {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+      position: sticky;
+      bottom: 0;
+      background: #11111b;
+    }
 
-.user {
-  align-self: flex-end;
-  background: #6545d9;
-  border-bottom-right-radius: 4px;
-}
+    #userInput {
+      flex: 1;
+      min-width: 0;
+      background: #242438;
+      border: 1px solid #41415c;
+      color: white;
+      padding: 14px;
+      border-radius: 12px;
+      outline: none;
+      font-size: 15px;
+    }
 
-.bot {
-  align-self: flex-start;
-  background: #242438;
-  border: 1px solid #35354e;
-  border-bottom-left-radius: 4px;
-}
+    .action-btn {
+      background: #8b5cf6;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 0 15px;
+      font-size: 17px;
+      cursor: pointer;
+    }
 
-.bot-name {
-  color: #bd91ff;
-  font-size: 11px;
-  margin-bottom: 5px;
-}
+    .action-btn:disabled {
+      opacity: 0.5;
+    }
 
-.typing {
-  color: #aaa;
-  font-size: 13px;
-  padding: 10px;
-}
+    .voice-status {
+      text-align: center;
+      color: #b9a2ff;
+      font-size: 13px;
+      min-height: 20px;
+      padding: 4px;
+    }
 
-.suggestions {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 12px 0;
-}
-
-.suggestions button {
-  white-space: nowrap;
-  background: #242438;
-  color: #ddd;
-  border: 1px solid #41415c;
-  border-radius: 20px;
-  padding: 9px 13px;
-  cursor: pointer;
-}
-
-footer {
-  padding: 12px 14px 18px;
-  background: #191927;
-  border-top: 1px solid #303044;
-}
-
-.input-area {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  background: #29293b;
-  border: 1px solid #45455c;
-  border-radius: 25px;
-  padding: 7px 9px 7px 16px;
-}
-
-.input-area input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: white;
-  font-size: 15px;
-  padding: 8px 0;
-}
-
-.input-area input::placeholder {
-  color: #9292a5;
-}
-
-.send {
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 50%;
-  background: #8955ff;
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.send:disabled {
-  opacity: .5;
-}
-
-.bottom-text {
-  text-align: center;
-  color: #77778a;
-  font-size: 10px;
-  margin-top: 10px;
-}
-
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid #bd91ff;
-  outline-offset: 3px;
-}
-
-@media(max-width:480px) {
-  .welcome {
-    margin-top: 45px;
-  }
-
-  .message {
-    max-width: 90%;
-  }
-}
-</style>
+    footer {
+      text-align: center;
+      color: #77778c;
+      font-size: 11px;
+      padding: 12px;
+    }
+  </style>
 </head>
 
 <body>
+  <main class="app">
 
-<header>
-  <div class="logo">M</div>
-  <div class="header-text">
-    <h2>MAHMUDA</h2>
-    <p>Your Personal AI Assistant</p>
-  </div>
-  <div class="status">● Online</div>
-</header>
+    <header>
+      <div class="logo">M</div>
+      <h1>MAHMUDA</h1>
+      <p>Your Personal AI Assistant</p>
+    </header>
 
-<main id="main">
+    <section class="welcome" id="welcome">
+      <h2>হ্যালো! আমি MAHMUDA।</h2>
+      <p>
+        আমাকে লিখে অথবা কথা বলে প্রশ্ন করতে পারো।
+        আমি সাহায্য করার চেষ্টা করব।
+      </p>
+    </section>
 
-  <section class="welcome" id="welcome">
-    <div class="big-logo">M</div>
-    <h1>Hello! I'm MAHMUDA</h1>
-    <p>
-      তোমার Personal AI Assistant।<br>
-      আমাকে যেকোনো প্রশ্ন করতে পারো।
-    </p>
-  </section>
+    <section class="suggestions" id="suggestions">
+      <button onclick="askSuggestion('তোমার পরিচয় দাও')">
+        তোমার পরিচয়
+      </button>
+      <button onclick="askSuggestion('আমাকে একটি গল্প বলো')">
+        গল্প বলো
+      </button>
+      <button onclick="askSuggestion('আমাকে ইংরেজি শেখাও')">
+        ইংরেজি শেখাও
+      </button>
+    </section>
 
-  <section class="messages" id="messages"></section>
+    <section id="chatBox"></section>
 
-</main>
+    <div class="voice-status" id="voiceStatus">
+      কথা বলতে মাইক্রোফোনে চাপ দাও
+    </div>
 
-<footer>
+    <div class="input-area">
+      <button
+        class="action-btn"
+        id="micButton"
+        onclick="startVoice()"
+        title="Speak"
+      >🎙️</button>
 
-  <div class="suggestions">
-    <button onclick="quickSend('তোমার পরিচয় দাও')">
-      পরিচয়
-    </button>
-    <button onclick="quickSend('আমাকে একটি গল্প বলো')">
-      গল্প
-    </button>
-    <button onclick="quickSend('আমাকে ইংরেজি শেখাও')">
-      ইংরেজি শেখা
-    </button>
-  </div>
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Message MAHMUDA..."
+        autocomplete="off"
+      >
 
-  <div class="input-area">
-    <input
-      type="text"
-      id="userInput"
-      placeholder="Message MAHMUDA..."
-      autocomplete="off"
-    >
+      <button
+        class="action-btn"
+        id="sendButton"
+        onclick="sendMessage()"
+      >➤</button>
+    </div>
 
-    <button class="send" id="sendBtn"
-      onclick="sendMessage()">➤</button>
-  </div>
+    <footer>
+      MAHMUDA AI · Your Personal Assistant
+    </footer>
 
-  <p class="bottom-text">
-    MAHMUDA AI • Your Personal Assistant
-  </p>
+  </main>
 
-</footer>
+  <script>
+    const input = document.getElementById("userInput");
+    const chatBox = document.getElementById("chatBox");
+    const sendButton = document.getElementById("sendButton");
+    const micButton = document.getElementById("micButton");
+    const voiceStatus = document.getElementById("voiceStatus");
 
-<script>
-const messages = document.getElementById("messages");
-const input = document.getElementById("userInput");
-const welcome = document.getElementById("welcome");
-const sendBtn = document.getElementById("sendBtn");
-const main = document.getElementById("main");
+    let recognition = null;
+    let isSpeaking = true;
 
-function addMessage(text, type) {
-  welcome.style.display = "none";
+    function addMessage(text, sender) {
+      const message = document.createElement("div");
+      message.className = "message " + sender;
+      message.textContent = text;
+      chatBox.appendChild(message);
 
-  const div = document.createElement("div");
-  div.className = "message " + type;
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+      });
 
-  if (type === "bot") {
-    const name = document.createElement("div");
-    name.className = "bot-name";
-    name.textContent = "MAHMUDA";
-    div.appendChild(name);
-  }
+      return message;
+    }
 
-  const content = document.createElement("div");
-  content.textContent = text;
-  div.appendChild(content);
+    async function getAIResponse(question) {
+      const response = await fetch(
+        "https://mahmuda-ai.mdtasref6.workers.dev/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: question
+          })
+        }
+      );
 
-  messages.appendChild(div);
-  main.scrollTop = main.scrollHeight;
-}
+      if (!response.ok) {
+        throw new Error("Backend connection failed");
+      }
 
-function quickSend(text) {
-  input.value = text;
-  sendMessage();
-}
+      const data = await response.json();
 
-async function sendMessage() {
-  const text = input.value.trim();
+      if (!data.reply) {
+        throw new Error("Invalid backend response");
+      }
 
-  if (!text) return;
+      return data.reply;
+    }
 
-  addMessage(text, "user");
-  input.value = "";
-  sendBtn.disabled = true;
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        voiceStatus.textContent =
+          "এই ব্রাউজারে Voice Output সমর্থিত নয়।";
+        return;
+      }
 
-  const typing = document.createElement("div");
-  typing.className = "typing";
-  typing.textContent = "MAHMUDA is thinking...";
-  messages.appendChild(typing);
+      window.speechSynthesis.cancel();
 
-  main.scrollTop = main.scrollHeight;
+      if (!isSpeaking) return;
 
-  try {
-    const response = await getAIResponse(text);
+      const speech = new SpeechSynthesisUtterance(text);
 
-    typing.remove();
-    addMessage(response, "bot");
+      speech.lang = /[\u0980-\u09FF]/.test(text)
+        ? "bn-BD"
+        : "en-US";
 
-  } catch (error) {
-    typing.remove();
-    addMessage(
-      "দুঃখিত! বর্তমানে AI সার্ভারের সঙ্গে যোগাযোগ করা যাচ্ছে না।",
-      "bot"
-    );
-  }
+      speech.rate = 0.95;
+      speech.pitch = 1.1;
 
-  sendBtn.disabled = false;
-  input.focus();
-}
+      speech.onstart = function() {
+        voiceStatus.textContent = "MAHMUDA কথা বলছে...";
+      };
 
-async function getAIResponse(question) {
+      speech.onend = function() {
+        voiceStatus.textContent =
+          "কথা বলতে মাইক্রোফোনে চাপ দাও";
+      };
 
-  // Demo response.
-  // Connect a secure AI backend here for real AI answers.
+      window.speechSynthesis.speak(speech);
+    }
 
-  await new Promise(resolve => setTimeout(resolve, 700));
+    async function sendMessage() {
+      const question = input.value.trim();
 
-  const q = question.toLowerCase();
+      if (!question || sendButton.disabled) return;
 
-  if (
-    q.includes("তোমার পরিচয়") ||
-    q.includes("তোমার নাম") ||
-    q.includes("who are you")
-  ) {
-    return "আমার নাম MAHMUDA। আমি তোমার Personal AI Assistant।";
-  }
+      document.getElementById("welcome").style.display = "none";
+      document.getElementById("suggestions").style.display = "none";
 
-  if (q.includes("হ্যালো") || q.includes("hello")) {
-    return "হ্যালো! MAHMUDA-তে তোমাকে স্বাগতম। কীভাবে সাহায্য করতে পারি?";
-  }
+      addMessage(question, "user");
+      input.value = "";
+      sendButton.disabled = true;
 
-  if (q.includes("গল্প")) {
-    return "এক দেশে ছিল এক ছোট্ট মেয়ে। সে সবসময় নতুন কিছু শিখতে ভালোবাসত। একদিন তার কৌতূহল তাকে নতুন এক আবিষ্কারের পথে নিয়ে গেল।";
-  }
+      const loading = addMessage(
+        "MAHMUDA উত্তর তৈরি করছে...",
+        "bot"
+      );
 
-  if (q.includes("ধন্যবাদ")) {
-    return "তোমাকে স্বাগতম! 😊";
-  }
+      try {
+        const answer = await getAIResponse(question);
+        loading.textContent = answer;
+        speakText(answer);
+      } catch (error) {
+        loading.textContent =
+          "দুঃখিত! সার্ভারের সঙ্গে সংযোগ করা যাচ্ছে না। আবার চেষ্টা করো।";
 
-  return "তোমার প্রশ্নটি পেয়েছি। আমি এখন Demo Mode-এ আছি। সম্পূর্ণ AI উত্তর পেতে একটি AI API-যুক্ত Backend সংযুক্ত করতে হবে।";
-}
+        console.error(error);
+      }
 
-input.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    sendMessage();
-  }
-});
+      sendButton.disabled = false;
+      input.focus();
+    }
 
-// Register Service Worker
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("SW error:", error));
-  });
-}
-</script>
+    function askSuggestion(question) {
+      input.value = question;
+      sendMessage();
+    }
 
+    function startVoice() {
+      const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        voiceStatus.textContent =
+          "তোমার ব্রাউজারে Voice Input সমর্থিত নয়। Chrome দিয়ে চেষ্টা করো।";
+        return;
+      }
+
+      if (recognition) {
+        recognition.stop();
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "bn-BD";
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = function() {
+        voiceStatus.textContent = "শুনছি... এখন কথা বলো";
+        micButton.textContent = "🔴";
+      };
+
+      recognition.onresult = function(event) {
+        const spokenText =
+          event.results[0][0].transcript;
+
+        input.value = spokenText;
+        voiceStatus.textContent =
+          "তোমার কথা পাওয়া গেছে। পাঠানো হচ্ছে...";
+
+        sendMessage();
+      };
+
+      recognition.onerror = function(event) {
+        voiceStatus.textContent =
+          "ভয়েস পাওয়া যায়নি। মাইক্রোফোনের অনুমতি পরীক্ষা করো।";
+        console.log(event.error);
+      };
+
+      recognition.onend = function() {
+        micButton.textContent = "🎙️";
+      };
+
+      try {
+        recognition.start();
+      } catch (error) {
+        voiceStatus.textContent =
+          "মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করো।";
+      }
+    }
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("service-worker.js")
+          .catch(function(error) {
+            console.log(error);
+          });
+      });
+    }
+  </script>
 </body>
 </html>
